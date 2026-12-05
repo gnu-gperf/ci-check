@@ -912,7 +912,7 @@ jobs:
           export CPPFLAGS="-D_WIN32_WINNT=$win32_target -I/usr/local/msvcclang${{ matrix.bitness }}/include -Wall -Wno-unused-function -Wno-inconsistent-dllimport -Wno-reserved-id-macro -Wno-undef -Wno-missing-field-initializers -Wno-unused-parameter -Wno-gnu-include-next -Wno-implicit-int-conversion -Wno-sign-compare -Wno-sign-conversion -Wno-comma -Wno-unused-macros -Wno-nonportable-system-include-path -Wno-format-nonliteral -Wno-deprecated-declarations -Wno-tautological-unsigned-zero-compare -Wno-used-but-marked-unused -Wno-parentheses-equality"
           export LDFLAGS="-L/usr/local/msvcclang${{ matrix.bitness }}/lib"
           export CC="`pwd`/compile clang-cl -ferror-limit=0"; export CFLAGS="-MD -O2"
-          export CXX="`pwd`/compile clang-cl -ferror-limit=0"; export CXXFLAGS="-MD -O2"
+          export CXX="`pwd`/compile clang-cl -ferror-limit=0 -EHsc"; export CXXFLAGS="-MD -O2"
           export LD="link"
           export NM="dumpbin -symbols"
           export STRIP=":"
